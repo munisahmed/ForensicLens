@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Methodology · ForensicLens</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="guide"><a href="./">← Back to the lab</a>
+<p class="eyebrow">FORENSICLENS / FIELD GUIDE 05</p><h1>How to read the evidence</h1>
+<p>Use this browser-based tool to triage images you have permission to examine. Keep a separate original. Share reports carefully as they can contain names, coordinates and thumbnails.</p>
+<h2>01 / Establish identity</h2><p>Compare the full-file SHA-256 against a trusted reference. A matching visual appearance does not imply matching bytes. Batch mode checks structure on up to 20 files. Select any result for full analysis.</p>
+<h2>02 / Check the boundary</h2><p>The parser follows JPEG markers, PNG chunks, GIF blocks or declared WebP and BMP lengths. Offsets start at zero. The first byte outside the image is the start of the trailing region. An unknown boundary is inconclusive.</p>
+<p>ZIP verification checks directory and local header consistency without opening entries. Other signatures are leads. Priority reflects review indicators such as archive names or encryption, and does not determine maliciousness.</p>
+<h2>03 / Inspect the pixels</h2><p>Each layer uses browser-decoded pixels from the upper-left area up to 1200 × 1200. Channel views show intensity. Bit 0 is the least significant bit. Separate R, G and B views turn ones white and zeros black.</p>
+<p>Noise displays absolute deviation from the four neighboring pixels at fivefold gain. ELA recompresses the JPEG sample at quality 0.90 and amplifies absolute differences twelvefold. Both views emphasize edges. Different compression histories, cropping or texture can explain bright areas. Neither identifies forgery by itself.</p>
+<h2>04 / Interpret metadata</h2><p>Selected EXIF fields and uncompressed XMP properties may describe the device or editor. Values can be removed or changed. Missing fields do not establish provenance. The JSON report preserves Unicode fields. The PDF summarizes the current case.</p>
+<a href="./">Return to ForensicLens</a></main></body></html>

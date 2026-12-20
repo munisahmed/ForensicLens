@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForensicLens — Image investigation lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+<div class="brand">
+<span class="lens">◎</span> FORENSIC<span>LENS</span>
+</div>
+<small>IMAGE INTELLIGENCE / 05</small>
+<nav>
+<a href="#intake">◈ &nbsp; Evidence intake</a>
+<a href="#findings">⌗ &nbsp; File intelligence</a>
+<a href="#binary">⠿ &nbsp; Byte inspector</a>
+<a href="#layers">▱ &nbsp; Pixel laboratory</a>
+<a href="#metadata">≡ &nbsp; Metadata registry</a>
+<a href="method.html" target="_blank" rel="noopener">◇ &nbsp; Methodology</a></nav>
+<div class="privacy">● LOCAL ANALYSIS<br>
+<small>Evidence never leaves this browser.</small>
+</div>
+</aside>
+<main>
+<header><button id="theme">Light mode</button>
+<span>WORKSPACE / DIGITAL FORENSICS</span>
+<span class="status">● LAB ONLINE</span>
+</header>
+<section class="hero" id="intake">
+<div>
+<p class="eyebrow">EVIDENCE UNDER THE LENS</p>
+<h1>Inspect the<br>
+<em>whole file.</em>
+</h1>
+<p>Inspect image structure, uncover metadata and explore hidden-data indicators in a private forensic workspace.</p>
+<button id="demo">Explore sample evidence</button>
+</div>
+<div class="orb" id="optic" aria-hidden="true">
+<div class="ring r1">
+</div>
+<div class="ring r2">
+</div>
+<div class="ring r3">
+</div>
+<div class="glass">◎</div>
+<span class="orbitlabel">OPTICAL ANALYSIS / 360°</span>
+</div>
+</section>
+<section class="drop" id="drop">
+<input id="file" multiple type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp" hidden>
+<div class="uploadicon">⤒</div>
+<h2>Open images</h2>
+<p>Drop an image here or select a local file · up to 20 files, 20 MiB each</p>
+<button id="pick">Select image</button>
+<p id="message" role="status" aria-live="polite">Awaiting evidence</p>
+</section>
+<section class="panel" hidden id="batch"><h3 id="batchTitle">Structural review</h3><div id="queue"></div><button id="batchExport">Export batch JSON</button></section><section id="results" hidden>
+<div class="sectionhead" id="findings">
+<div>
+<p class="eyebrow">01 / STRUCTURAL INTELLIGENCE</p>
+<h2>Evidence profile</h2>
+</div>
+<button id="report">↓ JSON report</button>
+</div>
+<div class="panel" id="case">
+<canvas id="preview" width="256" height="256"></canvas><small id="filename">
+</small>
+<h2 id="verdict">
+</h2>
+<p id="summary">
+</p>
+<canvas id="map" width="1040" height="32" aria-label="Image bytes in mint, trailing bytes in amber">
+</canvas>
+<p id="advice"></p><div id="priority"></div>
+<div id="facts">
+</div>
+<div class="actions">
+<div id="inventory"></div>
+<div class="caseform"><label>Case ID<input id="caseId" maxlength="45"></label><label>Analyst<input id="analyst" maxlength="45" placeholder="Optional"></label><label>Organization<input id="organization" maxlength="36" placeholder="Optional"></label><label>Case notes<textarea id="notes" maxlength="195" placeholder="Record your observations"></textarea></label></div>
+<button id="exportTail">Save trailing bytes (.bin)</button>
+<button id="compare">Compare original</button>
+<input type="file" id="reference" hidden>
+<label class="thumb"><input type="checkbox" id="include"> Include image in PDF</label><button id="print">↓ Case PDF</button>
+</div>
+<canvas hidden id="heat"></canvas><div id="comparison" role="status">
+</div>
+</div>
+<div class="panel" id="binary">
+<div class="eyebrow">BYTE INSPECTOR / HEX + ASCII</div>
+<p>Jump to a decimal offset or choose a signature. Matches alone can occur by chance.</p>
+<div id="jumps" class="actions">
+</div>
+<div class="actions">
+<button id="prev">←</button>
+<input type="number" id="offset" min="0" aria-label="Decimal byte offset">
+<button id="next">→</button>
+</div>
+<pre id="hex">
+</pre>
+</div>
+<div class="cards" id="cards">
+</div>
+<div class="panel">
+<h3>Evidence fingerprint</h3>
+<pre id="hash">
+</pre>
+<h3>Investigation indicators</h3>
+<div id="flags">
+</div>
+</div>
+<div class="sectionhead" id="layers">
+<div>
+<p class="eyebrow">02 / PIXEL LABORATORY</p>
+<h2>Inspect the layers</h2>
+</div>
+<button id="clean">↓ Re-encode preview PNG</button>
+</div>
+<div class="lab">
+<div class="panel viewer">
+<div class="tabs" id="tabs">
+</div>
+<p id="hint"></p><canvas id="view">
+</canvas>
+</div>
+<div class="panel">
+<h3>Pixel distribution · log scale</h3>
+<canvas id="hist" width="320" height="150">
+</canvas>
+<div id="stats">
+</div>
+<p class="muted">LSB and entropy measurements are exploratory indicators, not proof of steganography. Compressed and noisy images can appear anomalous.</p>
+</div>
+</div>
+<div class="sectionhead" id="metadata">
+<div>
+<p class="eyebrow">03 / METADATA REGISTRY</p>
+<h2>Embedded records</h2>
+</div>
+</div>
+<div class="panel" id="meta">
+</div>
+</section>
+<footer>FORENSICLENS / STATIC IMAGE ANALYSIS <span>Privacy-first · No external APIs</span>
+</footer>
+</main>
+<script type="module" src="app.js">
+</script>
+</body>
+</html>
