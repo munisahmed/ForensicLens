@@ -1,7 +1,7 @@
 # ForensicLens 5.0
 Local image triage for evidence review. Static HTML, CSS and JavaScript. No backend, keys, database or runtime packages.
 
-![ForensicLens evidence intake](docs/home.png)
+![ForensicLens evidence intake](home.png)
 
 ## What's in version 5
 - Investigate JPEG, PNG, WebP, GIF and BMP in a local browser session.
@@ -10,7 +10,7 @@ Local image triage for evidence review. Static HTML, CSS and JavaScript. No back
 - Read additional EXIF fields and selected namespace-prefixed XMP text in JPEG APP1, PNG uncompressed iTXt and WebP XMP chunks. The parser samples the first 256 KiB per packet. Extended or compressed XMP, full RDF and XML entity decoding are outside scope.
 - Toggle light mode and download a case PDF or JSON. Case notes and ID reset when selecting another image. Analyst and organization remain during the session.
 
-![Demo archive finding](docs/result.png)
+![Demo archive finding](result.png)
 
 ## Reproduce the detection test
 Choose Explore sample evidence. Expect a verified ZIP containing readme.txt. Inspect the boundary in the hex viewer. Compare the original image bytes against a reference when available. No private case files are distributed.
